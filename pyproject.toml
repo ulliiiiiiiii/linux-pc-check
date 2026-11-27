@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-pc-check"
+version = "0.1.0"
+description = "Read-only inventory and security check for Debian and Ubuntu: packages and their origin, OSV lookups, autostarts, special rights."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ulliiiiiiiii" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+linux-pc-check = "linux_pc_check:main"
+
+[project.urls]
+Homepage = "https://github.com/ulliiiiiiiii/linux-pc-check"
+
+[tool.setuptools]
+py-modules = ["linux_pc_check"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
