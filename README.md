@@ -7,9 +7,10 @@ It does not run any program it finds: package versions of Python environments co
 Only `--pip-check` starts each environment's own Python to run `pip check`; use it for environments you trust.
 
 ```sh
-python3 linux_pc_check.py report.txt details.json             # full check, about half a minute
-python3 linux_pc_check.py report.txt details.json --offline   # the same without the OSV lookup
-python3 linux_pc_check.py report.txt details.json --pip-check # also check dependencies in every environment
+pipx install git+https://github.com/ulliiiiiiiii/linux-pc-check
+linux-pc-check report.txt details.json             # full check, about half a minute
+linux-pc-check report.txt details.json --offline   # the same without the OSV lookup
+linux-pc-check report.txt details.json --pip-check # also check dependencies in every environment
 ```
 
 Both output files must be new; they are created readable for your user only, because they list keys, ports and
